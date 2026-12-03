@@ -6,12 +6,7 @@ All art, sound and music are original and generated in code. There are no downlo
 
 ## Play it
 
-Open `index.html` in a browser. To serve it locally instead:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
+The whole game is **one file**: `index.html`. Download it and double-click it to open it in Chrome, Edge, Safari or Firefox. Nothing else needs to be installed.
 
 To put it online for free, turn on **GitHub Pages** for this repo (Settings → Pages → deploy from branch, root folder).
 
@@ -59,11 +54,4 @@ Progress is saved in the browser (localStorage) on the device he plays on.
 
 ## Files
 
-```
-index.html       screens and layout
-css/style.css    styles
-js/data.js       lessons, regions, word bank, shop items
-js/audio.js      synthesized sound effects and fairy voice
-js/sprites.js    hero, monsters, bosses and scenery drawn on canvas
-js/game.js       game logic, adaptive difficulty, saving, parent corner
-```
+`index.html` contains everything: the screens, styles, lessons and word bank, the synthesized sounds, the canvas art and the game logic.
