@@ -24,6 +24,7 @@
 
 html, body {
   margin: 0;
+  overflow-x: clip;
   min-height: 100%;
   background: radial-gradient(ellipse at top, #2b4a8a 0%, var(--bg) 70%) fixed;
   color: var(--ink);
@@ -2150,7 +2151,14 @@ function drawDeco(ctx, kind, x, gy, i) {
   $('#set-voice').onchange = (e) => { save.settings.voice = e.target.checked; applySettings(); persist(); };
   $('#set-unlock').onchange = (e) => { save.settings.unlockAll = e.target.checked; persist(); };
   $('#btn-reset').onclick = () => {
-    if (!confirm('Erase ALL progress, gems and stats? This cannot be undone.')) return;
+    const btn = $('#btn-reset');
+    if (!btn.dataset.armed) {
+      btn.dataset.armed = '1';
+      btn.textContent = 'Press again to erase everything';
+      setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Reset all progress'; }, 4000);
+      return;
+    }
+    delete btn.dataset.armed; btn.textContent = 'Reset all progress';
     const name = save.name;
     save = DEFAULT_SAVE(); save.name = name;
     persist(); applySettings(); selRegion = null; openParent();
